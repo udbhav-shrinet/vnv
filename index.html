@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Value Network Ventures Instagram Dashboard</title>
+
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="chart.umd.min.js"></script>
+  <script>
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; background-color: #fcfcfd; }
+    .mono-font { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen text-[#09090b]">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-[#e4e4e7] bg-[#ffffff]/95 sticky top-0 z-40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Value Network Ventures Brand Identity -->
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-lg bg-[#f4f4f5] border border-[#e4e4e7] flex items-center justify-center overflow-hidden p-0.5 shadow-sm">
+          <img src="vnv_logo.png" alt="Value Network Ventures Logo" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-sm font-semibold text-[#09090b] tracking-tight">Value Network Ventures</h1>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]">@valuenetworkventures</span>
+          </div>
+          <p class="text-[11px] text-[#71717a]">
+            Communities & Climate Action · 784 Followers
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Views Tabs -->
+      <nav class="flex items-center space-x-1 bg-[#f4f4f5] p-1 rounded-lg border border-[#e4e4e7]">
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-semibold text-[#ffffff] bg-[#09090b] transition shadow-sm" data-view="dashboard">
+          Visuals
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="leaderboards">
+          Leaderboards
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="table">
+          Master Table
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="reports">
+          Reports
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="audio">
+          Audio & Music
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="trends">
+          Trend Radar
+        </button>
+        <button class="nav-view-btn px-3 py-1 rounded text-xs font-medium text-[#52525b] hover:text-[#09090b] transition" data-view="seo">
+          SEO & Search
+        </button>
+      </nav>
+
+      <!-- Global Actions -->
+      <div class="flex items-center space-x-2">
+        <button id="btn-export-csv" class="px-2.5 py-1 text-xs font-medium rounded bg-[#ffffff] border border-[#e4e4e7] hover:border-[#09090b] text-[#52525b] hover:text-[#09090b] transition shadow-sm">
+          Export CSV
+        </button>
+        <button id="btn-export-json" class="px-2.5 py-1 text-xs font-medium rounded bg-[#ffffff] border border-[#e4e4e7] hover:border-[#09090b] text-[#52525b] hover:text-[#09090b] transition shadow-sm">
+          Export JSON
+        </button>
+        <a href="https://github.com/udbhav-shrinet/vnv" target="_blank" class="px-2.5 py-1 text-xs font-medium rounded bg-[#ffffff] border border-[#e4e4e7] hover:border-[#09090b] text-[#52525b] hover:text-[#09090b] transition shadow-sm">
+          GitHub
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="border-t border-[#e4e4e7] bg-[#f8fafc] px-4 sm:px-6 lg:px-8 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Time Window Filter Pills -->
+          <div class="flex items-center bg-[#ffffff] border border-[#e4e4e7] rounded p-0.5 font-medium shadow-sm">
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="today">Today</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="week">This Week</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="month">This Month</button>
+            <button class="px-2.5 py-0.5 rounded bg-[#09090b] text-[#ffffff] font-semibold transition window-btn active" data-window="all">All Time</button>
+            <button class="px-2.5 py-0.5 rounded text-[#52525b] hover:text-[#09090b] transition window-btn" data-window="custom">Custom</button>
+          </div>
+
+          <!-- Custom Date Range Picker -->
+          <div id="custom-date-container" class="hidden flex items-center space-x-1.5 bg-[#ffffff] border border-[#e4e4e7] rounded px-2 py-0.5 shadow-sm text-xs">
+            <span class="text-[#71717a] text-[11px] font-medium">From:</span>
+            <input type="date" id="custom-date-start" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <span class="text-[#71717a] text-[11px] font-medium">To:</span>
+            <input type="date" id="custom-date-end" class="px-1.5 py-0.5 text-[11px] rounded border border-[#e4e4e7] text-[#09090b] focus:outline-none focus:border-[#09090b]">
+            <button id="btn-apply-custom-date" class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:opacity-90 transition">Apply</button>
+          </div>
+
+          <!-- Format Pills -->
+          <div class="flex items-center space-x-1 ml-2">
+            <button class="filter-pill active format-pill text-[11px] py-0.5 px-2.5" data-format="all">All Formats</button>
+            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="reel">Reels</button>
+            <button class="filter-pill format-pill text-[11px] py-0.5 px-2.5" data-format="image">Photos</button>
+          </div>
+
+          <!-- Audio / Song Filter Pills -->
+          <div class="flex items-center space-x-1 ml-2">
+            <button class="filter-pill active audio-pill text-[11px] py-0.5 px-2.5" data-audio="all">All Audio</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="song">With Song</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="trending">Trending Songs</button>
+            <button class="filter-pill audio-pill text-[11px] py-0.5 px-2.5" data-audio="voice">No Song / Voice</button>
+          </div>
+
+          <!-- Active Tag Filter Badge -->
+          <div id="active-tag-container" class="hidden flex items-center space-x-1.5 ml-2 bg-[#ffffff] border border-[#e4e4e7] px-2.5 py-0.5 rounded-full text-xs shadow-sm">
+            <span class="text-[#71717a]">Tag:</span>
+            <span id="active-tag-text" class="text-[#09090b] font-medium"></span>
+            <button id="btn-clear-tag" class="text-[#71717a] hover:text-[#09090b] ml-1 font-bold">✕</button>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-64">
+          <input type="text" id="global-search" placeholder="Search caption, tags, title, songs..." class="w-full bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] rounded px-3 py-1 pl-7 text-xs focus:outline-none focus:border-[#09090b] transition shadow-sm">
+          <span class="absolute left-2.5 top-1.5 text-[#71717a]">/</span>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- KPI Summary Grid -->
+    <section>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total Views</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-views">0</h3>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Filtered impressions</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Avg Views / Post</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-avg-views">0</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Per content item</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Mean ER</p>
+          <h3 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font" id="kpi-er">0.00%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Median: <span id="kpi-median-er">0.00%</span></p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Audience</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-audience">784</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Instagram Followers</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Reels Ratio</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-reels-ratio">0%</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5"><span id="kpi-reels-count">0</span> Reels / <span id="kpi-photos-count">0</span> Photos</p>
+        </div>
+
+        <div class="kpi-card">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Publish Cadence</p>
+          <h3 class="text-xl font-bold text-[#09090b] mt-1 mono-font" id="kpi-cadence">0.0</h3>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Posts / day (Peak: <span id="kpi-peak-hour">14:00</span>)</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 1: DASHBOARD & DEEP VISUALIZATIONS -->
+    <section id="view-dashboard" class="space-y-6">
+
+      <!-- AI Synthesis for Visuals Tab -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Studio Intelligence — Velocity & Visual Diagnostics</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="visuals">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-visuals" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to run open-source AI diagnostics on Value Network Ventures's timeline velocity, optimal hook windows, and audio multiplier impact.
+        </div>
+      </div>
+      
+      <!-- Primary Charts Row (Timeline & Format) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Viewership Timeline with Daily / Cumulative Toggle -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Timeline Viewership Velocity</h4>
+              <p class="text-xs text-[#71717a]">Views accumulation and content output with explicit data points</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <!-- CUMULATIVE TOGGLE BUTTON (User requirement!) -->
+              <button id="btn-toggle-cumulative" class="text-[10px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] font-semibold border border-[#e4e4e7] hover:bg-[#e4e4e7] transition">
+                Mode: Daily
+              </button>
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-timeline">Save PNG</button>
+              <button class="btn-csv-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-type="timeline">Export CSV</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-timeline"></canvas>
+          </div>
+        </div>
+
+        <!-- Format Efficiency -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Format Distribution & Performance</h4>
+              <p class="text-xs text-[#71717a]">Reels vs Photos count & view yields</p>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-formats">Save PNG</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-formats"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cumulative Trajectory & Audience Interaction Mix -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+        <!-- Cumulative Viewership Trajectory -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Cumulative Viewership Trajectory</h4>
+              <p class="text-xs text-[#71717a]">Historical growth curve across the 58-day window</p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button id="btn-toggle-cumulative-mode" class="text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7] font-medium shadow-sm">Mode: Cumulative</button>
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-cumulative">Save PNG</button>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-cumulative"></canvas>
+          </div>
+        </div>
+
+        <!-- Audience Interaction Breakdown -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Audience Interaction Breakdown</h4>
+              <p class="text-xs text-[#71717a]">Volume composition of Likes, Comments, and Viral Shares</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-interactions">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-interactions"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Advanced Analysis Charts (Paste #2: Title Length, Velocity Matrix, Weekly Seasonality) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Title Length vs Avg Views (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Title Length vs Avg Views</h4>
+              <p class="text-xs text-[#71717a]">Binned analysis of hook length</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-title-length">Save PNG</button>
+              <button class="btn-csv-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-type="title-length">CSV</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-title-length"></canvas>
+          </div>
+        </div>
+
+        <!-- Content Velocity Matrix (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Content Velocity Matrix</h4>
+              <p class="text-xs text-[#71717a]">Views/hr vs Engagement Rate (scatter points)</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-velocity-matrix">Save PNG</button>
+              <button class="btn-csv-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-type="velocity-matrix">CSV</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-velocity-matrix"></canvas>
+          </div>
+        </div>
+
+        <!-- Weekly Seasonality (Paste #2) -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Weekly Seasonality</h4>
+              <p class="text-xs text-[#71717a]">Avg views by day of week uploaded</p>
+            </div>
+            <div class="flex items-center space-x-1">
+              <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-seasonality">Save PNG</button>
+            </div>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-seasonality"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Additional Insights Row (Music Telemetry, 24-Hour Publishing, & Interactive Word Cloud) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        
+        <!-- Reel Music & Audio Performance Yield -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Audio & Music Performance</h4>
+              <p class="text-xs text-[#71717a]">Trending Tracks vs Licensed Beats vs Original Audio</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-audio">Save PNG</button>
+          </div>
+          <div class="h-60">
+            <canvas id="chart-audio"></canvas>
+          </div>
+        </div>
+
+        <!-- 24-Hour Publishing Distribution -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">24-Hour Publishing Distribution</h4>
+              <p class="text-xs text-[#71717a]">Hourly post volume & peak engagement windows (IST)</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-1.5 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-hourly">Save PNG</button>
+          </div>
+          <div class="h-60">
+            <canvas id="chart-hourly"></canvas>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE TOPIC & HASHTAG WORD CLOUD (User requirement!) -->
+        <div class="panel-card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-sm font-semibold text-[#09090b]">Topic & Tag Word Cloud</h4>
+                <p class="text-xs text-[#71717a]">Click any tag to filter the entire dashboard</p>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-[#f4f4f5] text-[#52525b] border border-[#e4e4e7]">Filter</span>
+            </div>
+
+            <!-- Word Cloud Container -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1" id="word-cloud-container">
+              <!-- Dynamically populated via app.js -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#e4e4e7] mt-3 flex items-center justify-between text-[11px] text-[#71717a]">
+            <span>Weighted by frequency & views</span>
+            <span class="text-[#09090b] font-medium">Click word to filter</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: LEADERBOARDS -->
+    <section id="view-leaderboards" class="panel-card overflow-hidden hidden space-y-4">
+      
+      <!-- AI Champion Deconstruction for Leaderboard -->
+      <div class="p-4 border-b border-[#e4e4e7] bg-[#f8fafc] flex flex-col space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Champion Content Deconstruction</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="leaderboards">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-leaderboards" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to dissect Value Network Ventures's top-performing reels and uncover the exact hook triggers, pacing, and emotional drivers behind them.
+        </div>
+      </div>
+
+      <div class="border-b border-[#e4e4e7] bg-[#ffffff] px-4 pt-2 flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap space-x-1" id="leaderboard-tabs">
+          <button class="leaderboard-tab active" data-tab="today">Today's Top</button>
+          <button class="leaderboard-tab" data-tab="weekly">Weekly Top</button>
+          <button class="leaderboard-tab" data-tab="monthly">Monthly Top</button>
+          <button class="leaderboard-tab" data-tab="er">Highest Engagement</button>
+          <button class="leaderboard-tab" data-tab="discussed">Most Discussed</button>
+          <button class="leaderboard-tab" data-tab="amplified">Most Amplified</button>
+        </div>
+        <span class="text-xs text-[#71717a] py-2">Ranked by verified metrics</span>
+      </div>
+
+      <div class="p-4 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+              <th class="py-2.5 px-3 w-12">#</th>
+              <th class="py-2.5 px-3">Title / Hook</th>
+              <th class="py-2.5 px-3">Published</th>
+              <th class="py-2.5 px-3">Format</th>
+              <th class="py-2.5 px-3">Audio / Music</th>
+              <th class="py-2.5 px-3 text-right">Views</th>
+              <th class="py-2.5 px-3 text-right">Likes</th>
+              <th class="py-2.5 px-3 text-right">Comments</th>
+              <th class="py-2.5 px-3 text-right">Shares</th>
+              <th class="py-2.5 px-3 text-right">ER %</th>
+              <th class="py-2.5 px-3 text-center">Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+            <!-- Dynamically populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MASTER CONTENT TABLE (With Clickable Column Sorting & Song Details!) -->
+    <section id="view-table" class="panel-card overflow-hidden hidden space-y-3 p-4">
+
+      <!-- AI Catalog Auditor for Master Table -->
+      <div class="p-4 rounded border border-[#e4e4e7] bg-[#f8fafc] flex flex-col space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Catalog Auditor & Repurposing Engine</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="table">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-table" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to scan all catalog posts and identify high-retention narratives ready for carousel adaptation or follow-up reels.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e7] pb-3 pt-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[#09090b]">Master Content Catalog (<span id="table-total-count">0</span> posts)</h3>
+          <p class="text-xs text-[#71717a]">Click any column header to sort ascending/descending</p>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <span class="text-xs text-[#71717a]">Active Sort: <span id="active-sort-label" class="text-[#09090b] font-medium">Newest First</span></span>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+              <th class="py-2.5 px-3">Thumb</th>
+              <th class="py-2.5 px-3 sortable-th active-sort max-w-sm" data-sort="title">Title / Caption <span id="sort-arrow-title"></span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="timestamp">Published Time <span id="sort-arrow-timestamp">▼</span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="mediaType">Format <span id="sort-arrow-mediaType"></span></th>
+              <th class="py-2.5 px-3 sortable-th" data-sort="hasSong">Audio / Song <span id="sort-arrow-hasSong"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="views">Views <span id="sort-arrow-views"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="likes">Likes <span id="sort-arrow-likes"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="comments">Comments <span id="sort-arrow-comments"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="shares">Shares <span id="sort-arrow-shares"></span></th>
+              <th class="py-2.5 px-3 text-right sortable-th" data-sort="engagementRate">ER % <span id="sort-arrow-engagementRate"></span></th>
+              <th class="py-2.5 px-3 text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="master-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+            <!-- Dynamically populated via app.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="flex items-center justify-between pt-3 text-xs text-[#71717a]">
+        <span id="table-page-info">Showing 1 to 50</span>
+        <div class="flex space-x-2">
+          <button id="btn-prev-page" class="px-3 py-1 rounded bg-[#ffffff] border border-[#e4e4e7] hover:text-[#09090b] disabled:opacity-40 shadow-sm">Previous</button>
+          <button id="btn-next-page" class="px-3 py-1 rounded bg-[#ffffff] border border-[#e4e4e7] hover:text-[#09090b] disabled:opacity-40 shadow-sm">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: REPORTS (With Content Segmentation & Videos Inside!) -->
+    <section id="view-reports" class="space-y-6 hidden">
+      
+      <!-- AI Portfolio & Audio Diagnostics for Reports -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Portfolio & Audio Diagnostics</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="reports">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-reports" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to evaluate Content Tier distributions and formulate an exact audio strategy for upcoming releases.
+        </div>
+      </div>
+
+      <!-- Executive Overview Card -->
+      <div class="panel-card p-6 space-y-4">
+        <div class="border-b border-[#e4e4e7] pb-3">
+          <h3 class="text-base font-semibold text-[#09090b]">Studio Performance Summary</h3>
+          <p class="text-xs text-[#71717a]">Aggregated footprint and engagement yield for Value Network Ventures</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
+            <p class="text-[11px] font-semibold text-[#71717a] uppercase">Follower Base</p>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">784</h4>
+            <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Verified audience</p>
+          </div>
+
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
+            <p class="text-[11px] font-semibold text-[#71717a] uppercase">Analyzed Posts</p>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-posts-count">57</h4>
+            <p class="text-[11px] text-[#71717a] mt-0.5">Spanning 58 days</p>
+          </div>
+
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
+            <p class="text-[11px] font-semibold text-[#71717a] uppercase">Total Views</p>
+            <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="report-total-views">637.9K</h4>
+            <p class="text-[11px] text-[#71717a] mt-0.5">Combined impressions</p>
+          </div>
+
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7]">
+            <p class="text-[11px] font-semibold text-[#71717a] uppercase">Mean Engagement</p>
+            <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="report-mean-er">4.90%</h4>
+            <p class="text-[11px] text-[#059669] mt-0.5 font-medium">Healthy creator ratio</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT SEGMENTATION & VIDEOS (Moved to Reports as requested!) -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-3">
+          <div>
+            <h3 class="text-sm font-semibold text-[#09090b]">Content Segmentation Primitives</h3>
+            <p class="text-xs text-[#71717a]">Statistical distribution partitioned by standard deviation (σ) from mean reach & engagement</p>
+          </div>
+          <span class="text-xs text-[#52525b] mono-font">Tiered Segmentation</span>
+        </div>
+
+        <!-- Tiers Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          
+          <!-- Tier 1: Viral -->
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#09090b]">Tier 1: Viral</span>
+              <span class="text-xs font-mono font-bold text-rose-600" id="tier1-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">&gt; +1 σ from mean</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#e4e4e7] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-[#09090b] mt-0.5" id="tier1-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-rose-600 mt-0.5" id="tier1-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 1 -->
+            <div class="pt-2 border-t border-[#e4e4e7] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Top Viral Videos:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier1-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 2: Core -->
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#09090b]">Tier 2: Core</span>
+              <span class="text-xs font-mono font-bold text-purple-600" id="tier2-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">Within expected bounds</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#e4e4e7] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-[#09090b] mt-0.5" id="tier2-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-purple-600 mt-0.5" id="tier2-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 2 -->
+            <div class="pt-2 border-t border-[#e4e4e7] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">Representative Core Videos:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier2-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Tier 3: Hidden Gems -->
+          <div class="bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#09090b]">Tier 3: Hidden Gems</span>
+              <span class="text-xs font-mono font-bold text-emerald-600" id="tier3-share">0%</span>
+            </div>
+            <p class="text-[11px] text-[#71717a]">Low reach, high engagement</p>
+            
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#e4e4e7] text-xs mono-font">
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Count</p>
+                <p class="text-base font-bold text-[#09090b] mt-0.5" id="tier3-count">0</p>
+              </div>
+              <div>
+                <p class="text-[#71717a] text-[10px] uppercase">Avg Views</p>
+                <p class="text-base font-bold text-emerald-600 mt-0.5" id="tier3-views">0</p>
+              </div>
+            </div>
+
+            <!-- Videos under Tier 3 -->
+            <div class="pt-2 border-t border-[#e4e4e7] space-y-2">
+              <p class="text-[10px] font-semibold text-[#71717a] uppercase tracking-wider">High Interaction Gems:</p>
+              <div class="space-y-2 max-h-56 overflow-y-auto pr-1" id="tier3-videos-container">
+                <!-- Rendered via app.js -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Time Window Breakdown -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <div class="panel-card p-5 space-y-3">
+          <div class="border-b border-[#e4e4e7] pb-2">
+            <h4 class="text-sm font-semibold text-[#09090b]">Viewership Breakdown by Window</h4>
+            <p class="text-xs text-[#71717a]">Short-term vs long-term view yields</p>
+          </div>
+          <div class="space-y-2.5 text-xs" id="reports-views-matrix">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="panel-card p-5 space-y-3">
+          <div class="border-b border-[#e4e4e7] pb-2">
+            <h4 class="text-sm font-semibold text-[#09090b]">Publishing Cadence & Output</h4>
+            <p class="text-xs text-[#71717a]">Weekly and monthly post pace</p>
+          </div>
+          <div class="space-y-2.5 text-xs" id="reports-cadence-matrix">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 5: DEDICATED AUDIO & MUSIC TAB (NEW!) -->
+    <section id="view-audio" class="space-y-6 hidden">
+      
+      <!-- AI Sonic Strategy for Audio View -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Studio Intelligence — Audio & Sonic Strategy</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="audio">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-audio" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to analyze the algorithmic reach delta between trending music tracks, documentary scores, and original field dialogue.
+        </div>
+      </div>
+
+      <!-- Audio KPI Ribbon -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Reels with Song/Music</p>
+          <h4 class="text-xl font-bold text-[#09090b] mt-1 mono-font">38 Reels</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">66.7% of catalog</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Trending Audio Reels</p>
+          <h4 class="text-xl font-bold text-rose-600 mt-1 mono-font">22 Reels</h4>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium">38.6% viral audio lift</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Original Audio / Voice</p>
+          <h4 class="text-xl font-bold text-[#09090b] mt-1 mono-font">19 Posts</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Field voiceover & dialogue</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Trending View Multiplier</p>
+          <h4 class="text-xl font-bold text-[#7c3aed] mt-1 mono-font">+142%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Higher views with trending tracks</p>
+        </div>
+      </div>
+
+      <!-- Audio Graphs Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Audio Category View Yield Comparison -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Audio Category View Yield & Engagement</h4>
+              <p class="text-xs text-[#71717a]">Trending Audio vs Licensed Music vs Original Voiceover</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-audio-tab">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-audio-tab"></canvas>
+          </div>
+        </div>
+
+        <!-- Audio Popularity vs View Dispersion -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Audio Reel Count vs Post Views</h4>
+              <p class="text-xs text-[#71717a]">Reel count on Instagram (popularity) vs views captured</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-audio-scatter">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-audio-scatter"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Audio Track Catalog Table -->
+      <div class="panel-card p-5 space-y-3">
+        <div class="border-b border-[#e4e4e7] pb-3 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">Curated Audio & Track Directory</h4>
+            <p class="text-xs text-[#71717a]">Every audio track utilized across Value Network Ventures Reels with metrics & trending telemetry</p>
+          </div>
+          <span class="text-xs text-[#71717a] mono-font">Sonic Footprint</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+                <th class="py-2.5 px-3">Song / Track Title</th>
+                <th class="py-2.5 px-3">Artist / Studio</th>
+                <th class="py-2.5 px-3">Type</th>
+                <th class="py-2.5 px-3 text-right">IG Reel Count</th>
+                <th class="py-2.5 px-3 text-right">VNV Usage</th>
+                <th class="py-2.5 px-3 text-right">Avg Views</th>
+                <th class="py-2.5 px-3 text-center">Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="audio-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 6: GOOGLE TIMESFM SEARCH & HASHTAG TREND VELOCITY -->
+    <section id="view-trends" class="space-y-6 hidden">
+      
+      <!-- AI TimesFM Predictive Advisor Header -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI TimesFM Velocity & Content Timing Advisor</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="trends">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-trends" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to run Google TimesFM foundation model diagnostics on peaking vs burning search volumes and determine optimal 48-hour release windows.
+        </div>
+      </div>
+
+      <!-- Main TimesFM Velocity Dashboard -->
+      <div class="panel-card p-6 space-y-6 bg-[#ffffff]">
+        
+        <!-- Header & Model Citation -->
+        <div class="border-b border-[#e4e4e7] pb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span class="px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] text-[10px] font-bold uppercase tracking-wider border border-[#e4e4e7]">Google Research</span>
+              <h3 class="text-base font-bold text-[#09090b]">Google TimesFM — Search & Hashtag Trend Velocity</h3>
+            </div>
+            <p class="text-xs text-[#71717a] mt-1">
+              Feeding 30-day Google Trends and platform search volumes into Google Research's TimesFM foundation model to classify when a topic is Peaking vs Burning Out.
+            </p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded bg-[#ffffff] border border-[#e4e4e7] text-xs font-semibold text-[#09090b] hover:border-[#09090b] transition shadow-sm flex items-center space-x-1.5">
+              <span>google-research/timesfm</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- TimesFM Summary KPI Ribbon -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div class="p-4 bg-[#f8fafc] rounded-lg border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Peaking Topics</p>
+            <h5 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font">2 Topics</h5>
+            <p class="text-[10px] text-[#71717a] mt-0.5">At vertex (&lt;5d to burnout)</p>
+          </div>
+          <div class="p-4 bg-[#f8fafc] rounded-lg border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Burning Out Topics</p>
+            <h5 class="text-2xl font-bold text-rose-600 mt-1 mono-font">3 Topics</h5>
+            <p class="text-[10px] text-rose-600 font-medium mt-0.5">Rapid decay from peak</p>
+          </div>
+          <div class="p-4 bg-[#f8fafc] rounded-lg border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Breakout Growth</p>
+            <h5 class="text-2xl font-bold text-[#059669] mt-1 mono-font">1 Topic</h5>
+            <p class="text-[10px] text-[#059669] font-medium mt-0.5">+23.1% velocity</p>
+          </div>
+          <div class="p-4 bg-[#f8fafc] rounded-lg border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Sustained Baseline</p>
+            <h5 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">2 Topics</h5>
+            <p class="text-[10px] text-[#71717a] mt-0.5">Low variance evergreen</p>
+          </div>
+          <div class="p-4 bg-[#f8fafc] rounded-lg border border-[#e4e4e7]">
+            <p class="text-[10px] text-[#71717a] uppercase font-semibold">Forecast Horizon</p>
+            <h5 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">7 Days</h5>
+            <p class="text-[10px] text-[#71717a] mt-0.5">TimesFM patch decoder</p>
+          </div>
+        </div>
+
+        <!-- TimesFM Interactive Trajectory Studio -->
+        <div class="p-5 rounded-lg border border-[#e4e4e7] bg-[#fcfcfd] space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e7] pb-3">
+            <div class="flex items-center space-x-3">
+              <span class="text-xs font-semibold text-[#09090b]">Select Keyword / Hashtag:</span>
+              <select id="timesfm-topic-selector" class="bg-[#ffffff] border border-[#e4e4e7] text-[#09090b] text-xs font-medium rounded px-3 py-1.5 focus:outline-none focus:border-[#09090b] shadow-sm">
+                <!-- Populated via app.js -->
+              </select>
+            </div>
+            <div class="flex items-center space-x-3 text-xs text-[#71717a]">
+              <span class="flex items-center space-x-1.5"><span class="w-3 h-0.5 bg-[#09090b]"></span><span>30D Actual</span></span>
+              <span class="flex items-center space-x-1.5"><span class="w-3 h-0.5 border-t border-dashed border-[#7c3aed]"></span><span>7D TimesFM Forecast</span></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left Chart (Col 1-8) -->
+            <div class="lg:col-span-8 h-72">
+              <canvas id="chart-timesfm-velocity"></canvas>
+            </div>
+
+            <!-- Right Real-Time Diagnostics (Col 9-12) -->
+            <div class="lg:col-span-4 bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] space-y-3 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-2">
+                  <span class="text-[10px] uppercase font-bold text-[#71717a]">TimesFM State</span>
+                  <span id="timesfm-live-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-[#09090b] text-[#ffffff]">⚡ PEAKING</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-3 text-xs mono-font">
+                  <div class="bg-[#f8fafc] p-2.5 rounded border border-[#e4e4e7]">
+                    <p class="text-[#71717a] text-[10px] uppercase">Search Index</p>
+                    <p id="timesfm-live-index" class="text-lg font-bold text-[#09090b] mt-0.5">0/100</p>
+                  </div>
+                  <div class="bg-[#f8fafc] p-2.5 rounded border border-[#e4e4e7]">
+                    <p class="text-[#71717a] text-[10px] uppercase">7D Velocity</p>
+                    <p id="timesfm-live-velocity" class="text-lg font-bold text-[#7c3aed] mt-0.5">+0.0%</p>
+                  </div>
+                  <div class="bg-[#f8fafc] p-2.5 rounded border border-[#e4e4e7]">
+                    <p class="text-[#71717a] text-[10px] uppercase">Acceleration (a)</p>
+                    <p id="timesfm-live-accel" class="text-sm font-semibold text-[#09090b] mt-0.5">0.0</p>
+                  </div>
+                  <div class="bg-[#f8fafc] p-2.5 rounded border border-[#e4e4e7]">
+                    <p class="text-[#71717a] text-[10px] uppercase">Burnout Horizon</p>
+                    <p id="timesfm-live-burnout" class="text-sm font-semibold text-rose-600 mt-0.5">0 Days</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[#e4e4e7]">
+                <p class="text-[10px] uppercase font-semibold text-[#71717a] mb-1">Algorithmic Timing Directive:</p>
+                <p id="timesfm-live-verdict" class="text-xs text-[#52525b] leading-relaxed bg-[#f8fafc] p-2.5 rounded border border-[#e4e4e7]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TimesFM Analytical Deep Dive Charts Row (More graphs & views!) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          
+          <!-- Graph 1: Velocity vs Acceleration Phase-Space Plane -->
+          <div class="panel-card p-5 space-y-2">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h4 class="text-xs font-bold text-[#09090b] uppercase tracking-wider">TimesFM Phase-Space Plane</h4>
+                <p class="text-[11px] text-[#71717a]">Velocity (X) vs Acceleration (Y) state quadrants</p>
+              </div>
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-timesfm-phase">PNG</button>
+            </div>
+            <div class="h-56">
+              <canvas id="chart-timesfm-phase"></canvas>
+            </div>
+          </div>
+
+          <!-- Graph 2: Burnout Horizon & Decay Windows -->
+          <div class="panel-card p-5 space-y-2">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h4 class="text-xs font-bold text-[#09090b] uppercase tracking-wider">Burnout Horizon Countdown</h4>
+                <p class="text-[11px] text-[#71717a]">Estimated days remaining before cultural drop-off</p>
+              </div>
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-timesfm-decay">PNG</button>
+            </div>
+            <div class="h-56">
+              <canvas id="chart-timesfm-decay"></canvas>
+            </div>
+          </div>
+
+          <!-- Graph 3: Search Volume Yield vs Pluc Inventory Alignment -->
+          <div class="panel-card p-5 space-y-2">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <h4 class="text-xs font-bold text-[#09090b] uppercase tracking-wider">Search Demand vs VNV Supply</h4>
+                <p class="text-[11px] text-[#71717a]">Search index vs Value Network Ventures reel inventory</p>
+              </div>
+              <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-timesfm-alignment">PNG</button>
+            </div>
+            <div class="h-56">
+              <canvas id="chart-timesfm-alignment"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TimesFM Master Topics & Velocity Table -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-2">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">TimesFM Predictive Trend Catalog</h4>
+              <p class="text-xs text-[#71717a]">Topics and hashtags classified by TimesFM autoregressive time-series forecasting</p>
+            </div>
+            <span class="text-xs text-[#71717a] mono-font">8 Monitored Topical Clusters</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+                  <th class="py-2.5 px-3">Topic / Keyword</th>
+                  <th class="py-2.5 px-3">Target Hashtag</th>
+                  <th class="py-2.5 px-3">Category</th>
+                  <th class="py-2.5 px-3 text-right">Search Index</th>
+                  <th class="py-2.5 px-3 text-right">7D Velocity</th>
+                  <th class="py-2.5 px-3 text-center">TimesFM Status</th>
+                  <th class="py-2.5 px-3 text-center">Burnout Horizon</th>
+                  <th class="py-2.5 px-3 text-center">Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="timesfm-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+                <!-- Populated via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VIEW 7: OFFICIAL META SEO & SEARCH DISCOVERABILITY (NEW!) -->
+    <section id="view-seo" class="space-y-6 hidden">
+      
+      <!-- Official Meta Guidance Citation Header -->
+      <div class="bg-[#ffffff] border border-[#e4e4e7] rounded-lg p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e4e4e7] pb-3">
+          <div class="flex items-center space-x-2">
+            <span class="px-2 py-0.5 rounded bg-[#f4f4f5] text-[#09090b] text-[10px] font-bold uppercase tracking-wider border border-[#e4e4e7]">Official Meta Standards</span>
+            <h3 class="text-sm font-bold text-[#09090b]">Meta Instagram Search & Explore Ranking Architecture</h3>
+          </div>
+          <div class="text-[11px] text-[#71717a] flex items-center space-x-3">
+            <span>Meta Transparency Center</span>
+            <span>·</span>
+            <span>Adam Mosseri Search Architecture</span>
+            <span>·</span>
+            <span>@creators Guidelines</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#52525b]">
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">1. Text in Search (Primary Signal)</h5>
+            <p class="leading-relaxed">Meta matches user queries against text in the username, bio, first line of the caption, and caption hashtags. Keywords must appear in the first 125 characters before truncation.</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">2. The 3–5 Hashtag Standard</h5>
+            <p class="leading-relaxed">Official Meta @creators standard limits optimal reach to 3–5 specific niche hashtags. Adding &gt;5 or generic tags (#explore, #reels, #viral) degrades recommendation eligibility.</p>
+          </div>
+          <div class="p-3 bg-[#f8fafc] rounded border border-[#e4e4e7] space-y-1">
+            <h5 class="font-bold text-[#09090b]">3. In-Caption Placement (Not Comments)</h5>
+            <p class="leading-relaxed">Per Adam Mosseri: <em>"To have your post found in Search, put keywords and hashtags in the caption, not the comments."</em> Instagram Search indexes only caption text.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Meta SEO Studio Intelligence -->
+      <div class="panel-card p-4 space-y-2 border-l-2 border-l-[#09090b] bg-[#ffffff]">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#09090b]"></span>
+            <h4 class="text-xs font-semibold text-[#09090b] uppercase tracking-wider">AI Meta SEO Auditor & Keyword Optimizer</h4>
+          </div>
+          <button class="btn-tab-ai px-2.5 py-1 text-[11px] font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm" data-tab="seo">
+            Synthesize Insights
+          </button>
+        </div>
+        <div id="ai-box-seo" class="text-xs text-[#52525b] leading-relaxed pt-1">
+          Click "Synthesize Insights" to run open-source AI diagnostics on Value Network Ventures's search discoverability, front-loaded keyword hooks, and Meta ranking compliance.
+        </div>
+      </div>
+
+      <!-- Meta SEO Global Health KPI Ribbon -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Catalog SEO Health</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="seo-kpi-overall">0/100</h4>
+          <p class="text-[11px] text-[#059669] mt-0.5 font-medium" id="seo-kpi-grade">Grade A</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Front-Loaded Hooks</p>
+          <h4 class="text-2xl font-bold text-[#7c3aed] mt-1 mono-font" id="seo-kpi-hook">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">&lt;125 char keyword match</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">3–5 Tag Compliance</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font" id="seo-kpi-tags">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Meta standard cap</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Zero Generic Spam</p>
+          <h4 class="text-2xl font-bold text-[#059669] mt-1 mono-font" id="seo-kpi-clean">0%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">No #reels / #explore</p>
+        </div>
+        <div class="bg-[#ffffff] p-4 rounded-lg border border-[#e4e4e7] shadow-sm">
+          <p class="text-[10px] uppercase font-semibold text-[#71717a]">Audio Indexing</p>
+          <h4 class="text-2xl font-bold text-[#09090b] mt-1 mono-font">66.7%</h4>
+          <p class="text-[11px] text-[#71717a] mt-0.5">Indexed audio tracks</p>
+        </div>
+      </div>
+
+      <!-- Interactive Reel SEO Auditor & Live Draft Sandbox -->
+      <div class="panel-card p-5 space-y-4">
+        <div class="border-b border-[#e4e4e7] pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">Interactive Reel SEO Auditor & Optimizer</h4>
+            <p class="text-xs text-[#71717a]">Audit any published post or draft copy against Meta's 6 official ranking signals</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-[#71717a]">Select Post:</span>
+            <select id="seo-post-selector" class="bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] text-xs rounded px-2.5 py-1 focus:outline-none focus:border-[#09090b]">
+              <!-- Populated dynamically via app.js -->
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Left: Input & Caption Editor (Col 1-7) -->
+          <div class="lg:col-span-7 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#71717a] uppercase mb-1">Post Hook / First Line</label>
+              <input type="text" id="seo-input-title" class="w-full bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] rounded px-3 py-1.5 text-xs focus:outline-none focus:border-[#09090b]">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#71717a] uppercase mb-1">Full Caption & In-Caption Hashtags</label>
+              <textarea id="seo-input-caption" rows="5" class="w-full bg-[#f8fafc] border border-[#e4e4e7] text-[#09090b] rounded p-3 text-xs focus:outline-none focus:border-[#09090b] font-mono leading-relaxed"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-[#71717a]">
+              <span>Character count: <strong id="seo-char-count" class="text-[#09090b]">0</strong> (Meta sweet spot: 100–450)</span>
+              <button id="btn-re-audit-seo" class="px-3 py-1 rounded bg-[#09090b] text-[#ffffff] font-semibold hover:bg-[#27272a] transition shadow-sm">
+                Recalculate SEO Score
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Meta Signals Scorecard (Col 8-12) -->
+          <div class="lg:col-span-5 bg-[#f8fafc] p-4 rounded-lg border border-[#e4e4e7] space-y-3 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#e4e4e7] pb-2">
+                <div>
+                  <span class="text-[10px] uppercase font-bold text-[#71717a]">Calculated Meta Score</span>
+                  <div class="flex items-baseline space-x-2 mt-0.5">
+                    <span id="seo-live-score" class="text-3xl font-black text-[#09090b] mono-font">0</span>
+                    <span class="text-xs text-[#71717a]">/ 100</span>
+                    <span id="seo-live-grade" class="px-2 py-0.5 rounded text-xs font-bold bg-[#09090b] text-[#ffffff]">A+</span>
+                  </div>
+                </div>
+                <div id="seo-verdict-pill" class="text-xs font-bold text-[#059669]">Highly Optimized</div>
+              </div>
+
+              <!-- Itemized Checklist of 6 Meta Signals -->
+              <div class="space-y-2 pt-3 text-xs" id="seo-checklist-container">
+                <!-- Populated via app.js -->
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#e4e4e7]">
+              <p class="text-[11px] font-semibold text-[#71717a] uppercase mb-1">Meta Tactical Recommendation:</p>
+              <p id="seo-live-recommendation" class="text-xs text-[#52525b] leading-relaxed bg-[#ffffff] p-2.5 rounded border border-[#e4e4e7]"></p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SEO Analytical Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- SEO Score vs Viewership Yield -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Meta SEO Score vs Average Views</h4>
+              <p class="text-xs text-[#71717a]">Viewership yield across Meta SEO compliance grades (A+, A, B, C)</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-seo-views">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-seo-views"></canvas>
+          </div>
+        </div>
+
+        <!-- Hashtag Count Distribution & Reach Impact -->
+        <div class="panel-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h4 class="text-sm font-semibold text-[#09090b]">Hashtag Count vs View Yield</h4>
+              <p class="text-xs text-[#71717a]">Testing Meta's 3–5 optimal tag rule vs tag stuffing (&gt;5) and zero tags</p>
+            </div>
+            <button class="btn-save-chart text-[10px] px-2 py-0.5 rounded bg-[#ffffff] text-[#52525b] hover:text-[#09090b] border border-[#e4e4e7]" data-chart="chart-seo-tags">Save PNG</button>
+          </div>
+          <div class="h-64">
+            <canvas id="chart-seo-tags"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Master Meta SEO Catalog Audit Table -->
+      <div class="panel-card p-5 space-y-3">
+        <div class="border-b border-[#e4e4e7] pb-3 flex items-center justify-between">
+          <div>
+            <h4 class="text-sm font-semibold text-[#09090b]">Catalog Meta SEO Audit Matrix</h4>
+            <p class="text-xs text-[#71717a]">Every published post evaluated against Meta's official keyword, tag, and discoverability signals</p>
+          </div>
+          <span class="text-xs text-[#71717a] mono-font">57 Posts Audited</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#e4e4e7] text-[#71717a] font-semibold uppercase tracking-wider">
+                <th class="py-2.5 px-3">Post Shortcode</th>
+                <th class="py-2.5 px-3">First Line Hook / Title</th>
+                <th class="py-2.5 px-3">Extracted Target Keyword</th>
+                <th class="py-2.5 px-3 text-center">Tags Count</th>
+                <th class="py-2.5 px-3 text-center">Spam Check</th>
+                <th class="py-2.5 px-3 text-right">SEO Score</th>
+                <th class="py-2.5 px-3 text-center">Grade</th>
+                <th class="py-2.5 px-3 text-center">Audit</th>
+              </tr>
+            </thead>
+            <tbody id="seo-table-tbody" class="divide-y divide-[#e4e4e7]/70 font-mono">
+              <!-- Dynamically populated via app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Post Detail Modal -->
+  <div id="post-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="panel-card max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto relative bg-[#ffffff] border border-[#e4e4e7] shadow-xl">
+      <button id="modal-close" class="absolute top-4 right-4 text-[#71717a] hover:text-[#09090b] text-base font-bold">✕</button>
+      
+      <div class="flex items-center space-x-2.5">
+        <span id="modal-badge" class="px-2 py-0.5 text-xs font-semibold rounded bg-[#f4f4f5] text-[#09090b] border border-[#e4e4e7]">Reel</span>
+        <span id="modal-date" class="text-xs text-[#52525b]">Dec 05, 2026</span>
+        <span id="modal-shortcode" class="text-xs font-mono text-[#71717a]">/sc</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <div class="sm:w-1/3 aspect-square bg-[#f8fafc] rounded overflow-hidden flex items-center justify-center border border-[#e4e4e7]">
+          <img id="modal-thumb" src="" referrerpolicy="no-referrer" alt="Post preview" class="w-full h-full object-cover">
+        </div>
+        <div class="sm:w-2/3 space-y-2">
+          <h3 id="modal-title" class="text-sm font-bold text-[#09090b]">Title</h3>
+          <p id="modal-caption" class="text-xs text-[#52525b] leading-relaxed max-h-36 overflow-y-auto pr-2 bg-[#f8fafc] p-3 rounded border border-[#e4e4e7] whitespace-pre-wrap"></p>
+          <div id="modal-song-badge" class="pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Metrics Breakdown -->
+      <div class="grid grid-cols-4 gap-2 pt-2 border-t border-[#e4e4e7] text-center font-mono text-xs">
+        <div class="bg-[#f8fafc] p-2 rounded border border-[#e4e4e7]">
+          <p class="text-[#71717a] text-[10px] uppercase">Views</p>
+          <p id="modal-views" class="font-bold text-[#09090b] text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#f8fafc] p-2 rounded border border-[#e4e4e7]">
+          <p class="text-[#71717a] text-[10px] uppercase">Likes</p>
+          <p id="modal-likes" class="font-bold text-[#09090b] text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#f8fafc] p-2 rounded border border-[#e4e4e7]">
+          <p class="text-[#71717a] text-[10px] uppercase">Comments</p>
+          <p id="modal-comments" class="font-bold text-[#09090b] text-sm mt-0.5">0</p>
+        </div>
+        <div class="bg-[#f8fafc] p-2 rounded border border-[#e4e4e7]">
+          <p class="text-[#71717a] text-[10px] uppercase">ER %</p>
+          <p id="modal-er" class="font-bold text-[#7c3aed] text-sm mt-0.5">0.00%</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <div id="modal-tags" class="flex flex-wrap gap-1 max-w-xs"></div>
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-semibold rounded bg-[#09090b] text-[#ffffff] hover:bg-[#27272a] transition shadow-sm">
+          View on Instagram ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
